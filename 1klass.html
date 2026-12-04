@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Занимательная математика и логика — 1 класс</title>
+<style>
+  :root {
+    --bg: #f0f7ff;
+    --card: #ffffff;
+    --border: #d0e2ff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --blue: #3b82f6;
+    --green: #10b981;
+    --amber: #f59e0b;
+    --red: #ef4444;
+    --purple: #8b5cf6;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: linear-gradient(135deg, #e0f2fe 0%, #fef9c3 50%, #fce7f3 100%);
+    background-attachment: fixed;
+    color: var(--text);
+    line-height: 1.45;
+    padding-bottom: 60px;
+    min-height: 100vh;
+  }
+  header {
+    background: linear-gradient(90deg, #2563eb, #7c3aed, #db2777);
+    padding: 20px 28px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    box-shadow: 0 4px 20px rgba(37, 99, 235, 0.25);
+  }
+  header h1 {
+    font-size: 28px;
+    font-weight: 900;
+    color: #ffffff;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  }
+  .badge {
+    background: #fef08a;
+    color: #854d0e;
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-size: 16px;
+    font-weight: 800;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  }
+  .container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 22px;
+  }
+
+  /* Панель игроков */
+  .scoreboard {
+    background: var(--card);
+    border: 3px solid #bfdbfe;
+    border-radius: 24px;
+    padding: 18px 22px;
+    margin-bottom: 24px;
+    box-shadow: 0 8px 24px rgba(59, 130, 246, 0.12);
+  }
+  .sb-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .sb-title {
+    font-size: 19px;
+    font-weight: 800;
+    color: #1d4ed8;
+  }
+  .sb-controls {
+    display: flex;
+    gap: 10px;
+  }
+  .btn-sm {
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 2px solid #93c5fd;
+    padding: 8px 16px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 700;
+    transition: all 0.15s;
+  }
+  .btn-sm:hover { background: #dbeafe; transform: translateY(-1px); }
+  .players-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+    gap: 12px;
+  }
+  .player-card {
+    border-radius: 18px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    border: 3px solid transparent;
+    transition: transform 0.15s;
+  }
+  .player-card:hover { transform: translateY(-2px); }
+  .p-color-0 { background: #eff6ff; border-color: #60a5fa; }
+  .p-color-1 { background: #f0fdf4; border-color: #4ade80; }
+  .p-color-2 { background: #fefce8; border-color: #facc15; }
+  .p-color-3 { background: #fdf2f8; border-color: #f472b6; }
+  .p-color-4 { background: #f5f3ff; border-color: #a78bfa; }
+  .p-color-5 { background: #ecfeff; border-color: #22d3ee; }
+
+  .player-name {
+    background: rgba(255,255,255,0.8);
+    border: 2px solid transparent;
+    border-radius: 10px;
+    color: var(--text);
+    font-size: 18px;
+    font-weight: 800;
+    text-align: center;
+    width: 100%;
+    padding: 4px 8px;
+  }
+  .player-name:focus {
+    outline: none;
+    border-color: var(--blue);
+    background: #ffffff;
+  }
+  .player-score-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .score-val {
+    font-size: 32px;
+    font-weight: 900;
+    color: #0f172a;
+    min-width: 40px;
+    text-align: center;
+  }
+  .btn-pt {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    border: none;
+    font-size: 24px;
+    font-weight: 900;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 0 rgba(0,0,0,0.15);
+    transition: transform 0.1s;
+  }
+  .btn-pt:active { transform: translateY(2px); box-shadow: none; }
+  .btn-plus { background: #22c55e; color: #ffffff; }
+  .btn-plus:hover { background: #16a34a; }
+  .btn-minus { background: #f87171; color: #ffffff; }
+  .btn-minus:hover { background: #ef4444; }
+
+  /* Вкладки этапов */
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .tab-btn {
+    flex: 1;
+    min-width: 190px;
+    background: #ffffff;
+    border: 3px solid #cbd5e1;
+    color: #334155;
+    padding: 14px 16px;
+    border-radius: 18px;
+    font-size: 17px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.15s;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  }
+  .tab-btn:hover { border-color: #60a5fa; transform: translateY(-2px); }
+  .tab-btn.active {
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    border-color: #1d4ed8;
+    color: #ffffff;
+    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
+  }
+
+  /* Контент раундов */
+  .stage { display: none; }
+  .stage.active { display: block; }
+  .card {
+    background: var(--card);
+    border: 3px solid #bfdbfe;
+    border-radius: 28px;
+    padding: 36px 40px;
+    min-height: 450px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 12px 30px rgba(30, 58, 138, 0.1);
+  }
+  .q-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+  }
+  .q-counter {
+    background: #dbeafe;
+    color: #1e40af;
+    padding: 6px 16px;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: 800;
+  }
+  .q-text {
+    font-size: 36px;
+    font-weight: 900;
+    color: #0f172a;
+    margin-bottom: 26px;
+    line-height: 1.3;
+  }
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+    margin-bottom: 24px;
+  }
+  .opt-btn {
+    background: #f8fafc;
+    border: 4px solid #94a3b8;
+    color: #0f172a;
+    padding: 24px 20px;
+    border-radius: 20px;
+    font-size: 28px;
+    font-weight: 800;
+    cursor: pointer;
+    text-align: center;
+    box-shadow: 0 5px 0 #cbd5e1;
+    transition: all 0.15s;
+  }
+  .opt-btn:hover {
+    border-color: #3b82f6;
+    background: #eff6ff;
+    transform: translateY(-2px);
+  }
+  .opt-btn:active { transform: translateY(3px); box-shadow: none; }
+  .opt-btn.correct {
+    background: #dcfce7;
+    border-color: #16a34a;
+    color: #14532d;
+    box-shadow: 0 5px 0 #16a34a;
+  }
+  .opt-btn.wrong {
+    background: #fee2e2;
+    border-color: #dc2626;
+    color: #7f1d1d;
+    box-shadow: 0 5px 0 #dc2626;
+  }
+  .explain-box {
+    display: none;
+    background: #fef9c3;
+    border: 3px solid #facc15;
+    border-radius: 18px;
+    padding: 18px 24px;
+    font-size: 23px;
+    font-weight: 700;
+    color: #713f12;
+    margin-bottom: 20px;
+  }
+  .explain-box.show { display: block; animation: popIn 0.25s ease; }
+
+  @keyframes popIn {
+    0% { transform: scale(0.95); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  /* Визуальный блок SVG */
+  .svg-stage {
+    background: #f8fafc;
+    border: 3px dashed #93c5fd;
+    border-radius: 22px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 22px;
+    min-height: 270px;
+  }
+  .action-btn {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: #ffffff;
+    border: none;
+    padding: 16px 32px;
+    border-radius: 16px;
+    font-size: 22px;
+    font-weight: 900;
+    cursor: pointer;
+    align-self: flex-start;
+    margin-bottom: 18px;
+    box-shadow: 0 5px 0 #b45309;
+    transition: all 0.15s;
+  }
+  .action-btn:hover { filter: brightness(1.05); transform: translateY(-2px); }
+  .action-btn:active { transform: translateY(3px); box-shadow: none; }
+
+  /* Блиц */
+  .blitz-answer {
+    display: none;
+    font-size: 36px;
+    font-weight: 900;
+    color: #15803d;
+    background: #dcfce7;
+    border: 4px solid #22c55e;
+    padding: 22px 28px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    animation: popIn 0.25s ease;
+  }
+  .blitz-answer.show { display: block; }
+
+  /* Нижняя навигация */
+  .nav-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 20px;
+    border-top: 3px solid #e2e8f0;
+  }
+  .nav-btn {
+    background: #3b82f6;
+    color: #ffffff;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 16px;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #1d4ed8;
+    transition: all 0.15s;
+  }
+  .nav-btn:hover { background: #2563eb; transform: translateY(-2px); }
+  .nav-btn:active { transform: translateY(2px); box-shadow: none; }
+  .nav-btn:disabled {
+    background: #cbd5e1;
+    color: #64748b;
+    box-shadow: none;
+    cursor: not-allowed;
+    transform: none;
+  }
+  .kbd-hint {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  /* Таблица итогов */
+  .leaderboard {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 16px;
+  }
+  .lb-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #f8fafc;
+    border: 3px solid #cbd5e1;
+    padding: 18px 28px;
+    border-radius: 20px;
+    font-size: 26px;
+    font-weight: 800;
+  }
+  .lb-row.top-1 {
+    background: linear-gradient(90deg, #fef08a, #fde047);
+    border-color: #eab308;
+    transform: scale(1.02);
+    box-shadow: 0 8px 20px rgba(234, 179, 8, 0.25);
+  }
+  .lb-row.top-2 {
+    background: #f1f5f9;
+    border-color: #94a3b8;
+  }
+  .lb-row.top-3 {
+    background: #ffedd5;
+    border-color: #fb923c;
+  }
+  .lb-place {
+    width: 60px;
+    font-size: 30px;
+  }
+  .lb-name { flex: 1; }
+  .lb-score {
+    color: #1d4ed8;
+    font-size: 32px;
+    font-weight: 900;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🎓 Занимательная математика и логика</h1>
+  <span class="badge">✨ Месяц точных наук • 1 класс</span>
+</header>
+
+<div class="container">
+  <!-- Панель счёта учеников -->
+  <section class="scoreboard">
+    <div class="sb-header">
+      <span class="sb-title">⭐ Участники викторины (нажми на имя, чтобы изменить)</span>
+      <div class="sb-controls">
+        <button class="btn-sm" onclick="addPlayer()">➕ Добавить ученика</button>
+        <button class="btn-sm" onclick="removePlayer()">➖ Убрать</button>
+      </div>
+    </div>
+    <div class="players-grid" id="playersGrid"></div>
+  </section>
+
+  <!-- Навигация по раундам -->
+  <nav class="tabs">
+    <button class="tab-btn active" onclick="switchStage(0)">🔢 Раунд 1: Весёлый счёт</button>
+    <button class="tab-btn" onclick="switchStage(1)">🧠 Раунд 2: Задачи на смекалку</button>
+    <button class="tab-btn" onclick="switchStage(2)">📐 Раунд 3: Логика и фигуры</button>
+    <button class="tab-btn" onclick="switchStage(3)">⚡ Раунд 4: Большой блиц</button>
+    <button class="tab-btn" onclick="switchStage(4)">🏆 Итоги урока</button>
+  </nav>
+
+  <!-- РАУНД 1: ВЕСЁЛЫЙ СЧЁТ (МАТЕМАТИКА) -->
+  <section class="stage active" id="stage-0">
+    <div class="card">
+      <div>
+        <div class="q-meta">
+          <span class="q-counter" id="r1Counter">Задача 1 из 8</span>
+        </div>
+        <div class="q-text" id="r1Text"></div>
+        <div class="options-grid" id="r1Options"></div>
+        <div class="explain-box" id="r1Explain"></div>
+      </div>
+      <div class="nav-footer">
+        <button class="nav-btn" id="r1Prev" onclick="stepR1(-1)">⬅️ Назад</button>
+        <span class="kbd-hint">Можно переключать стрелками ⬅️ ➡️ на клавиатуре</span>
+        <button class="nav-btn" id="r1Next" onclick="stepR1(1)">Дальше ➡️</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- РАУНД 2: ЗАДАЧИ НА СМЕКАЛКУ -->
+  <section class="stage" id="stage-1">
+    <div class="card">
+      <div>
+        <div class="q-meta">
+          <span class="q-counter" id="r2Counter">Вопрос 1 из 8</span>
+        </div>
+        <div class="q-text" id="r2Text"></div>
+        <div class="options-grid" id="r2Options"></div>
+        <div class="explain-box" id="r2Explain"></div>
+      </div>
+      <div class="nav-footer">
+        <button class="nav-btn" id="r2Prev" onclick="stepR2(-1)">⬅️ Назад</button>
+        <span class="kbd-hint">Можно переключать стрелками ⬅️ ➡️ на клавиатуре</span>
+        <button class="nav-btn" id="r2Next" onclick="stepR2(1)">Дальше ➡️</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- РАУНД 3: ЛОГИКА И ФИГУРЫ -->
+  <section class="stage" id="stage-2">
+    <div class="card">
+      <div>
+        <div class="q-meta">
+          <span class="q-counter" id="r3Counter">Задание 1 из 6</span>
+        </div>
+        <div class="q-text" id="r3Text"></div>
+        <div class="svg-stage" id="r3Svg"></div>
+        <button class="action-btn" id="r3ActionBtn" onclick="revealR3()">🔍 Проверить ответ</button>
+        <div class="explain-box" id="r3Explain"></div>
+      </div>
+      <div class="nav-footer">
+        <button class="nav-btn" id="r3Prev" onclick="stepR3(-1)">⬅️ Назад</button>
+        <span class="kbd-hint">Можно переключать стрелками ⬅️ ➡️ на клавиатуре</span>
+        <button class="nav-btn" id="r3Next" onclick="stepR3(1)">Дальше ➡️</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- РАУНД 4: БОЛЬШОЙ БЛИЦ -->
+  <section class="stage" id="stage-3">
+    <div class="card">
+      <div>
+        <div class="q-meta">
+          <span class="q-counter" id="r4Counter">Блиц-вопрос 1 из 20</span>
+        </div>
+        <div class="q-text" id="r4Text"></div>
+        <button class="action-btn" onclick="revealR4()">👀 Показать ответ</button>
+        <div class="blitz-answer" id="r4Answer"></div>
+      </div>
+      <div class="nav-footer">
+        <button class="nav-btn" id="r4Prev" onclick="stepR4(-1)">⬅️ Назад</button>
+        <span class="kbd-hint">Задавай вопросы по кругу каждому ученику</span>
+        <button class="nav-btn" id="r4Next" onclick="stepR4(1)">Дальше ➡️</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ИТОГИ -->
+  <section class="stage" id="stage-4">
+    <div class="card">
+      <div>
+        <div class="q-text" style="margin-bottom: 10px;">🏆 Итоги викторины</div>
+        <p style="color: var(--muted); font-size: 20px; font-weight: 600; margin-bottom: 20px;">
+          Рейтинг участников по набранным баллам:
+        </p>
+        <div class="leaderboard" id="leaderboard"></div>
+      </div>
+      <div class="nav-footer">
+        <button class="nav-btn" onclick="switchStage(0)">🔄 Вернуться в начало</button>
+        <span class="kbd-hint">Отличная работа!</span>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  // --- УПРАВЛЕНИЕ ИГРОКАМИ ---
+  let players = [
+    { name: "Ученик 1", score: 0 },
+    { name: "Ученик 2", score: 0 },
+    { name: "Ученик 3", score: 0 },
+    { name: "Ученик 4", score: 0 },
+    { name: "Ученик 5", score: 0 },
+    { name: "Ученик 6", score: 0 }
+  ];
+
+  function renderPlayers() {
+    const grid = document.getElementById("playersGrid");
+    grid.innerHTML = players.map((p, i) => `
+      <div class="player-card p-color-${i % 6}">
+        <input class="player-name" type="text" value="${p.name}" onchange="renamePlayer(${i}, this.value)" />
+        <div class="player-score-row">
+          <button class="btn-pt btn-minus" onclick="changeScore(${i}, -1)">−</button>
+          <span class="score-val">${p.score}</span>
+          <button class="btn-pt btn-plus" onclick="changeScore(${i}, 1)">+</button>
+        </div>
+      </div>
+    `).join("");
+    renderLeaderboard();
+  }
+
+  function renamePlayer(index, newName) {
+    players[index].name = newName.trim() || `Ученик ${index + 1}`;
+    renderLeaderboard();
+  }
+
+  function changeScore(index, delta) {
+    players[index].score = Math.max(0, players[index].score + delta);
+    renderPlayers();
+  }
+
+  function addPlayer() {
+    if (players.length >= 12) return;
+    players.push({ name: `Ученик ${players.length + 1}`, score: 0 });
+    renderPlayers();
+  }
+
+  function removePlayer() {
+    if (players.length <= 2) return;
+    players.pop();
+    renderPlayers();
+  }
+
+  function renderLeaderboard() {
+    const sorted = [...players].sort((a, b) => b.score - a.score);
+    const lb = document.getElementById("leaderboard");
+    lb.innerHTML = sorted.map((p, idx) => {
+      let cls = "lb-row";
+      let medal = `${idx + 1}.`;
+      if (idx === 0) { cls += " top-1"; medal = "🥇"; }
+      else if (idx === 1) { cls += " top-2"; medal = "🥈"; }
+      else if (idx === 2) { cls += " top-3"; medal = "🥉"; }
+      return `
+        <div class="${cls}">
+          <span class="lb-place">${medal}</span>
+          <span class="lb-name">${p.name}</span>
+          <span class="lb-score">${p.score} б.</span>
+        </div>
+      `;
+    }).join("");
+  }
+
+  // --- ПЕРЕКЛЮЧЕНИЕ ВКЛАДОК ---
+  let currentStage = 0;
+  function switchStage(idx) {
+    currentStage = idx;
+    document.querySelectorAll(".tab-btn").forEach((b, i) => b.classList.toggle("active", i === idx));
+    document.querySelectorAll(".stage").forEach((s, i) => s.classList.toggle("active", i === idx));
+    if (idx === 4) renderLeaderboard();
+  }
+
+  // --- РАУНД 1: ВЕСЁЛЫЙ СЧЁТ (МАТЕМАТИКА) ---
+  const round1Data = [
+    {
+      q: "🍎 В корзине лежало 6 яблок. Мама положила туда ещё 4 яблока, а 2 яблока съели. Сколько яблок осталось?",
+      opts: ["8 яблок", "10 яблок", "12 яблок"],
+      ans: 0,
+      exp: "💡 Решение: 6 + 4 = 10 яблок стало, потом 10 − 2 = 8 яблок осталось."
+    },
+    {
+      q: "🚂 В поезде 9 вагонов. Даня сел в четвёртый вагон от начала. Сколько вагонов позади него?",
+      opts: ["4 вагона", "5 вагонов", "6 вагонов"],
+      ans: 1,
+      exp: "💡 Решение: Всего 9 вагонов, первые 4 спереди и сам вагон Дани — значит, позади 9 − 4 = 5 вагонов."
+    },
+    {
+      q: "🔢 Я задумал число, прибавил к нему 5 и получил 12. Какое число я задумал?",
+      opts: ["6", "7", "8"],
+      ans: 1,
+      exp: "💡 Решение: Чтобы найти задуманное число, вычитаем: 12 − 5 = 7."
+    },
+    {
+      q: "✏️ У Лизы 8 карандашей, а у Максима на 3 карандаша меньше. Сколько карандашей у них двоих вместе?",
+      opts: ["11 карандашей", "13 карандашей", "15 карандашей"],
+      ans: 1,
+      exp: "💡 Решение: У Максима 8 − 3 = 5 карандашей. Вместе у них 8 + 5 = 13 карандашей."
+    },
+    {
+      q: "🐿️ Белочка нашла 15 орехов и разложила их поровну в 3 дупла. Сколько орехов в каждом дупле?",
+      opts: ["3 ореха", "5 орехов", "6 орехов"],
+      ans: 1,
+      exp: "💡 Решение: 5 + 5 + 5 = 15. В каждом дупле по 5 орехов."
+    },
+    {
+      q: "🏃 Ребята встали в ряд. Амир стоит третьим слева и третьим справа. Сколько всего ребят в ряду?",
+      opts: ["5 ребят", "6 ребят", "7 ребят"],
+      ans: 0,
+      exp: "💡 Решение: 2 человека слева от Амира + сам Амир + 2 человека справа = 5 ребят."
+    },
+    {
+      q: "🍬 У Ани было 10 конфет. Она отдала брату половину, а потом съела ещё 2 конфеты. Сколько конфет осталось у Ани?",
+      opts: ["3 конфеты", "5 конфет", "8 конфет"],
+      ans: 0,
+      exp: "💡 Решение: Половина от 10 — это 5 конфет. Потом 5 − 2 = 3 конфеты."
+    },
+    {
+      q: "📚 На первой полке 7 книг, а на второй — на 4 книги больше. Сколько книг на второй полке?",
+      opts: ["3 книги", "10 книг", "11 книг"],
+      ans: 2,
+      exp: "💡 Решение: 7 + 4 = 11 книг на второй полке."
+    }
+  ];
+  let r1Idx = 0;
+
+  function renderR1() {
+    const item = round1Data[r1Idx];
+    document.getElementById("r1Counter").textContent = `Задача ${r1Idx + 1} из ${round1Data.length}`;
+    document.getElementById("r1Text").textContent = item.q;
+    const exp = document.getElementById("r1Explain");
+    exp.textContent = item.exp;
+    exp.classList.remove("show");
+
+    const optsBox = document.getElementById("r1Options");
+    optsBox.innerHTML = item.opts.map((opt, i) => `
+      <button class="opt-btn" onclick="checkR1(${i}, this)">${opt}</button>
+    `).join("");
+
+    document.getElementById("r1Prev").disabled = (r1Idx === 0);
+    document.getElementById("r1Next").disabled = (r1Idx === round1Data.length - 1);
+  }
+
+  function checkR1(choice, btn) {
+    const item = round1Data[r1Idx];
+    const buttons = document.querySelectorAll("#r1Options .opt-btn");
+    if (choice === item.ans) {
+      btn.classList.add("correct");
+      document.getElementById("r1Explain").classList.add("show");
+    } else {
+      btn.classList.add("wrong");
+      buttons[item.ans].classList.add("correct");
+      document.getElementById("r1Explain").classList.add("show");
+    }
+  }
+
+  function stepR1(dir) {
+    r1Idx = Math.max(0, Math.min(round1Data.length - 1, r1Idx + dir));
+    renderR1();
+  }
+
+  // --- РАУНД 2: ЗАДАЧИ НА СМЕКАЛКУ ---
+  const round2Data = [
+    {
+      q: "🌳 На берёзе росло 5 яблок, 2 яблока упало. Сколько яблок осталось на берёзе?",
+      opts: ["3 яблока", "0 яблок", "2 яблока"],
+      ans: 1,
+      exp: "💡 Правильный ответ: 0. На берёзе яблоки не растут!"
+    },
+    {
+      q: "🪑 У квадратного стола 4 угла. Один угол отпилили. Сколько углов стало у стола?",
+      opts: ["3 угла", "4 угла", "5 углов"],
+      ans: 2,
+      exp: "💡 Правильный ответ: 5 углов. Вместо одного отпиленного угла появляется два новых."
+    },
+    {
+      q: "🕯️ В комнате горело 7 свечей. 3 свечи потушили. Сколько свечей осталось?",
+      opts: ["3 свечи", "4 свечи", "7 свечей"],
+      ans: 0,
+      exp: "💡 Правильный ответ: 3 свечи. Остальные 4 свечи сгорели до конца!"
+    },
+    {
+      q: "👨‍👩‍👧 У мамы есть кот Пушок, попугай Кеша и дочка Даша. Сколько детей у мамы?",
+      opts: ["Трое", "Один", "Двое"],
+      ans: 1,
+      exp: "💡 Правильный ответ: 1 ребёнок (дочка Даша). Кот и попугай — это домашние питомцы."
+    },
+    {
+      q: "🍊 Шли два отца и два сына, нашли три апельсина. Стали делить — всем по одному досталось. Сколько человек шло?",
+      opts: ["4 человека", "3 человека", "2 человека"],
+      ans: 1,
+      exp: "💡 Правильный ответ: 3 человека. Это были дедушка, отец и сын."
+    },
+    {
+      q: "⚖️ Что тяжелее: один килограмм железа или один килограмм ваты?",
+      opts: ["Килограмм железа", "Килограмм ваты", "Они весят одинаково"],
+      ans: 2,
+      exp: "💡 Правильный ответ: Они весят одинаково — и там, и там ровно 1 килограмм."
+    },
+    {
+      q: "🥚 Одно яйцо варится в кастрюле 4 минуты. Сколько минут будут вариться 3 таких яйца вместе?",
+      opts: ["12 минут", "4 минуты", "3 минуты"],
+      ans: 1,
+      exp: "💡 Правильный ответ: 4 минуты. Ведь они варятся в одной кастрюле одновременно!"
+    },
+    {
+      q: "🦆 По тропинке друг за другом идут 5 утят. Сколько утят идёт впереди самого последнего утёнка?",
+      opts: ["5 утят", "4 утёнка", "3 утёнка"],
+      ans: 1,
+      exp: "💡 Правильный ответ: 4 утёнка, потому что пятый — это он сам."
+    }
+  ];
+  let r2Idx = 0;
+
+  function renderR2() {
+    const item = round2Data[r2Idx];
+    document.getElementById("r2Counter").textContent = `Вопрос ${r2Idx + 1} из ${round2Data.length}`;
+    document.getElementById("r2Text").textContent = item.q;
+    const exp = document.getElementById("r2Explain");
+    exp.textContent = item.exp;
+    exp.classList.remove("show");
+
+    const optsBox = document.getElementById("r2Options");
+    optsBox.innerHTML = item.opts.map((opt, i) => `
+      <button class="opt-btn" onclick="checkR2(${i}, this)">${opt}</button>
+    `).join("");
+
+    document.getElementById("r2Prev").disabled = (r2Idx === 0);
+    document.getElementById("r2Next").disabled = (r2Idx === round2Data.length - 1);
+  }
+
+  function checkR2(choice, btn) {
+    const item = round2Data[r2Idx];
+    const buttons = document.querySelectorAll("#r2Options .opt-btn");
+    if (choice === item.ans) {
+      btn.classList.add("correct");
+      document.getElementById("r2Explain").classList.add("show");
+    } else {
+      btn.classList.add("wrong");
+      buttons[item.ans].classList.add("correct");
+      document.getElementById("r2Explain").classList.add("show");
+    }
+  }
+
+  function stepR2(dir) {
+    r2Idx = Math.max(0, Math.min(round2Data.length - 1, r2Idx + dir));
+    renderR2();
+  }
+
+  // --- РАУНД 3: ЛОГИКА И ФИГУРЫ (SVG) ---
+  const round3Data = [
+    {
+      q: "🔢 Найди закономерность и назови следующее число в ряду:",
+      svg: `
+        <svg width="720" height="140" viewBox="0 0 720 140">
+          <rect x="20" y="25" width="110" height="90" rx="18" fill="#dbeafe" stroke="#2563eb" stroke-width="4"/>
+          <text x="75" y="84" font-size="44" font-weight="bold" fill="#1e3a8a" text-anchor="middle">2</text>
+          <rect x="160" y="25" width="110" height="90" rx="18" fill="#dbeafe" stroke="#2563eb" stroke-width="4"/>
+          <text x="215" y="84" font-size="44" font-weight="bold" fill="#1e3a8a" text-anchor="middle">4</text>
+          <rect x="300" y="25" width="110" height="90" rx="18" fill="#dbeafe" stroke="#2563eb" stroke-width="4"/>
+          <text x="355" y="84" font-size="44" font-weight="bold" fill="#1e3a8a" text-anchor="middle">6</text>
+          <rect x="440" y="25" width="110" height="90" rx="18" fill="#dbeafe" stroke="#2563eb" stroke-width="4"/>
+          <text x="495" y="84" font-size="44" font-weight="bold" fill="#1e3a8a" text-anchor="middle">8</text>
+          <rect x="580" y="25" width="110" height="90" rx="18" fill="#fef08a" stroke="#eab308" stroke-width="4"/>
+          <text id="seqAnswer" x="635" y="84" font-size="44" font-weight="bold" fill="#854d0e" text-anchor="middle">?</text>
+        </svg>
+      `,
+      reveal: () => {
+        const el = document.getElementById("seqAnswer");
+        el.textContent = "10";
+        el.setAttribute("fill", "#15803d");
+      },
+      exp: "💡 Каждое следующее число увеличивается на 2. После 8 идёт число 10."
+    },
+    {
+      q: "🔺 Внимательно посмотри на рисунок: сколько всего треугольников здесь спрятано?",
+      svg: `
+        <svg width="360" height="230" viewBox="0 0 360 230">
+          <polygon id="triLeft" points="180,20 40,200 180,200" fill="rgba(59, 130, 246, 0.25)" stroke="#2563eb" stroke-width="5"/>
+          <polygon id="triRight" points="180,20 320,200 180,200" fill="rgba(16, 185, 129, 0.25)" stroke="#2563eb" stroke-width="5"/>
+          <polygon id="triBig" points="180,20 40,200 320,200" fill="none" stroke="#1e293b" stroke-width="5"/>
+        </svg>
+      `,
+      reveal: () => {
+        document.getElementById("triLeft").setAttribute("fill", "rgba(59, 130, 246, 0.5)");
+        document.getElementById("triRight").setAttribute("fill", "rgba(34, 197, 94, 0.5)");
+        document.getElementById("triBig").setAttribute("stroke", "#f59e0b");
+        document.getElementById("triBig").setAttribute("stroke-width", "8");
+      },
+      exp: "💡 Всего 3 треугольника: левый маленький, правый маленький и один большой, который объединяет их оба!"
+    },
+    {
+      q: "🍉 Задача на весы: 1 арбуз весит столько же, сколько 2 дыни. Сколько дынь нужно, чтобы уравновесить 2 арбуза?",
+      svg: `
+        <svg width="680" height="220" viewBox="0 0 680 220">
+          <line x1="60" y1="120" x2="280" y2="120" stroke="#64748b" stroke-width="6"/>
+          <polygon points="170,120 150,180 190,180" fill="#94a3b8"/>
+          <circle cx="110" cy="88" r="30" fill="#16a34a" stroke="#14532d" stroke-width="3"/>
+          <text x="110" y="95" font-size="16" font-weight="bold" fill="#fff" text-anchor="middle">Арбуз</text>
+          <ellipse cx="215" cy="96" rx="22" ry="16" fill="#facc15" stroke="#ca8a04" stroke-width="3"/>
+          <ellipse cx="265" cy="96" rx="22" ry="16" fill="#facc15" stroke="#ca8a04" stroke-width="3"/>
+
+          <line x1="340" y1="50" x2="340" y2="190" stroke="#cbd5e1" stroke-width="4" stroke-dasharray="8"/>
+
+          <line x1="400" y1="120" x2="620" y2="120" stroke="#64748b" stroke-width="6"/>
+          <polygon points="510,120 490,180 530,180" fill="#94a3b8"/>
+          <circle cx="430" cy="88" r="26" fill="#16a34a" stroke="#14532d" stroke-width="3"/>
+          <circle cx="485" cy="88" r="26" fill="#16a34a" stroke="#14532d" stroke-width="3"/>
+          <text id="scaleAnswer" x="575" y="98" font-size="40" font-weight="bold" fill="#d97706" text-anchor="middle">? дынь</text>
+        </svg>
+      `,
+      reveal: () => {
+        const el = document.getElementById("scaleAnswer");
+        el.textContent = "4 дыни";
+        el.setAttribute("fill", "#15803d");
+      },
+      exp: "💡 Если 1 арбуз = 2 дыни, то 2 арбуза = 2 + 2 = 4 дыни."
+    },
+    {
+      q: "🕵️ Какая фигура здесь лишняя и почему?",
+      svg: `
+        <svg width="720" height="180" viewBox="0 0 720 180">
+          <rect x="40" y="40" width="110" height="110" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="4"/>
+          <rect x="200" y="55" width="150" height="80" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="4"/>
+          <polygon id="oddShape" points="455,35 390,150 520,150" fill="#dbeafe" stroke="#2563eb" stroke-width="4"/>
+          <polygon points="590,40 690,40 670,150 570,150" fill="#dbeafe" stroke="#2563eb" stroke-width="4"/>
+        </svg>
+      `,
+      reveal: () => {
+        const el = document.getElementById("oddShape");
+        el.setAttribute("fill", "#fef08a");
+        el.setAttribute("stroke", "#ea580c");
+        el.setAttribute("stroke-width", "6");
+      },
+      exp: "💡 Лишняя фигура — треугольник (третий слева). У него 3 угла, а у всех остальных фигур — по 4 угла."
+    },
+    {
+      q: "🧮 Реши числовой домик: какие числа нужно сложить, чтобы получить 10?",
+      svg: `
+        <svg width="500" height="230" viewBox="0 0 500 230">
+          <polygon points="250,15 110,95 390,95" fill="#f97316" stroke="#c2410c" stroke-width="4"/>
+          <circle cx="250" cy="65" r="24" fill="#ffffff"/>
+          <text x="250" y="74" font-size="28" font-weight="bold" fill="#c2410c" text-anchor="middle">10</text>
+          
+          <rect x="130" y="95" width="240" height="120" fill="#ffedd5" stroke="#c2410c" stroke-width="4"/>
+          <line x1="250" y1="95" x2="250" y2="215" stroke="#c2410c" stroke-width="4"/>
+          <line x1="130" y1="155" x2="370" y2="155" stroke="#c2410c" stroke-width="4"/>
+          
+          <text x="190" y="135" font-size="32" font-weight="bold" fill="#1e293b" text-anchor="middle">7</text>
+          <text id="houseAns1" x="310" y="135" font-size="32" font-weight="bold" fill="#ea580c" text-anchor="middle">?</text>
+          
+          <text x="190" y="195" font-size="32" font-weight="bold" fill="#1e293b" text-anchor="middle">4</text>
+          <text id="houseAns2" x="310" y="195" font-size="32" font-weight="bold" fill="#ea580c" text-anchor="middle">?</text>
+        </svg>
+      `,
+      reveal: () => {
+        const a1 = document.getElementById("houseAns1");
+        const a2 = document.getElementById("houseAns2");
+        a1.textContent = "3";
+        a1.setAttribute("fill", "#15803d");
+        a2.textContent = "6";
+        a2.setAttribute("fill", "#15803d");
+      },
+      exp: "💡 На верхнем этаже: 7 + 3 = 10. На нижнем этаже: 4 + 6 = 10."
+    },
+    {
+      q: "🎨 Продолжи узор из фигур: какая фигура должна стоять на месте знака вопроса?",
+      svg: `
+        <svg width="720" height="160" viewBox="0 0 720 160">
+          <circle cx="80" cy="80" r="42" fill="#ef4444"/>
+          <rect x="165" y="38" width="84" height="84" rx="10" fill="#3b82f6"/>
+          <polygon points="335,35 285,122 385,122" fill="#22c55e"/>
+          <circle cx="460" cy="80" r="42" fill="#ef4444"/>
+          <rect x="545" y="38" width="84" height="84" rx="10" fill="#3b82f6"/>
+          <g id="patternAnswer">
+            <rect x="650" y="38" width="60" height="84" rx="12" fill="#fef08a" stroke="#eab308" stroke-width="3"/>
+            <text x="680" y="93" font-size="40" font-weight="bold" fill="#854d0e" text-anchor="middle">?</text>
+          </g>
+        </svg>
+      `,
+      reveal: () => {
+        document.getElementById("patternAnswer").innerHTML = `
+          <polygon points="680,35 640,122 720,122" fill="#22c55e" stroke="#15803d" stroke-width="3"/>
+        `;
+      },
+      exp: "💡 Фигуры чередуются по три: красный круг → синий квадрат → зелёный треугольник. После синего квадрата идёт зелёный треугольник!"
+    }
+  ];
+  let r3Idx = 0;
+
+  function renderR3() {
+    const item = round3Data[r3Idx];
+    document.getElementById("r3Counter").textContent = `Задание ${r3Idx + 1} из ${round3Data.length}`;
+    document.getElementById("r3Text").textContent = item.q;
+    document.getElementById("r3Svg").innerHTML = item.svg;
+    const exp = document.getElementById("r3Explain");
+    exp.textContent = item.exp;
+    exp.classList.remove("show");
+
+    document.getElementById("r3Prev").disabled = (r3Idx === 0);
+    document.getElementById("r3Next").disabled = (r3Idx === round3Data.length - 1);
+  }
+
+  function revealR3() {
+    round3Data[r3Idx].reveal();
+    document.getElementById("r3Explain").classList.add("show");
+  }
+
+  function stepR3(dir) {
+    r3Idx = Math.max(0, Math.min(round3Data.length - 1, r3Idx + dir));
+    renderR3();
+  }
+
+  // --- РАУНД 4: БОЛЬШОЙ БЛИЦ (МАТЕМАТИКА + СМЕКАЛКА) ---
+  const round4Data = [
+    { q: "➕ Сколько будет: 8 + 7?", a: "15" },
+    { q: "🐞 Сколько лап у двух жуков?", a: "12 лап (по 6 у каждого жука)" },
+    { q: "➖ Сколько будет: 16 − 9?", a: "7" },
+    { q: "📅 Какой день недели будет послезавтра, если сегодня среда?", a: "Пятница" },
+    { q: "🔢 Назови самое маленькое двузначное число.", a: "10" },
+    { q: "🗓️ Сколько месяцев в году имеют 28 дней?", a: "Все 12 месяцев!" },
+    { q: "🧮 Сколько будет: 10 − 4 + 6?", a: "12" },
+    { q: "⬛ У квадрата отрезали все 4 угла. Сколько углов стало?", a: "8 углов" },
+    { q: "🔢 Какое число стоит между 18 и 20?", a: "19" },
+    { q: "🐭 Сколько ушей у трёх мышей?", a: "6 ушей" },
+    { q: "➕ Сколько нужно прибавить к 6, чтобы получилось 14?", a: "8" },
+    { q: "🚲 Сколько колёс у двух двухколёсных велосипедов и одной машины?", a: "8 колёс (2 + 2 + 4)" },
+    { q: "🔢 Назови соседей числа 15.", a: "14 и 16" },
+    { q: "🐾 Сколько лап у курицы и кошки вместе?", a: "6 лап (2 + 4)" },
+    { q: "➖ На сколько 13 больше, чем 5?", a: "На 8 (13 − 5 = 8)" },
+    { q: "🌷 В вазе стояли 3 тюльпана и 4 розы. Сколько тюльпанов стояло в вазе?", a: "3 тюльпана" },
+    { q: "🐦 На дереве сидели 4 воробья. Прилетели ещё 2 синицы. Сколько птиц стало на дереве?", a: "6 птиц" },
+    { q: "🔢 Назови самое большое однозначное число.", a: "9" },
+    { q: "🧦 У Димы 3 пары носков. Сколько всего носков у Димы?", a: "6 носков" },
+    { q: "➕ Сколько будет: 9 + 9?", a: "18" }
+  ];
+  let r4Idx = 0;
+
+  function renderR4() {
+    const item = round4Data[r4Idx];
+    document.getElementById("r4Counter").textContent = `Блиц-вопрос ${r4Idx + 1} из ${round4Data.length}`;
+    document.getElementById("r4Text").textContent = item.q;
+    const ans = document.getElementById("r4Answer");
+    ans.textContent = "✅ Ответ: " + item.a;
+    ans.classList.remove("show");
+
+    document.getElementById("r4Prev").disabled = (r4Idx === 0);
+    document.getElementById("r4Next").disabled = (r4Idx === round4Data.length - 1);
+  }
+
+  function revealR4() {
+    document.getElementById("r4Answer").classList.add("show");
+  }
+
+  function stepR4(dir) {
+    r4Idx = Math.max(0, Math.min(round4Data.length - 1, r4Idx + dir));
+    renderR4();
+  }
+
+  // --- НАВИГАЦИЯ С КЛАВИАТУРЫ ---
+  document.addEventListener("keydown", (e) => {
+    if (document.activeElement.tagName === "INPUT") return;
+    if (e.key === "ArrowRight") {
+      if (currentStage === 0) stepR1(1);
+      else if (currentStage === 1) stepR2(1);
+      else if (currentStage === 2) stepR3(1);
+      else if (currentStage === 3) stepR4(1);
+    } else if (e.key === "ArrowLeft") {
+      if (currentStage === 0) stepR1(-1);
+      else if (currentStage === 1) stepR2(-1);
+      else if (currentStage === 2) stepR3(-1);
+      else if (currentStage === 3) stepR4(-1);
+    }
+  });
+
+  // Инициализация
+  renderPlayers();
+  renderR1();
+  renderR2();
+  renderR3();
+  renderR4();
+</script>
+</body>
+</html>
